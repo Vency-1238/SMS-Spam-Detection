@@ -1,0 +1,71 @@
+{
+  "dataset": {
+    "raw_messages": 5574,
+    "clean_messages": 5160,
+    "ham_messages": 4518,
+    "spam_messages": 642,
+    "train_messages": 4128,
+    "test_messages": 1032,
+    "train_spam_messages": 514,
+    "test_spam_messages": 128,
+    "missing_messages_removed": 0,
+    "empty_messages_removed": 0,
+    "duplicate_rows_removed": 414,
+    "remaining_duplicate_messages": 0,
+    "conflicting_messages": 0,
+    "conflicts_resolved": 0,
+    "conflicts_dropped": 0
+  },
+  "configuration": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "positive_class": "spam"
+  },
+  "cross_validation": {
+    "DummyClassifier": {
+      "accuracy_mean": 0.8755,
+      "accuracy_std": 0.0004,
+      "spam_precision_mean": 0.0,
+      "spam_precision_std": 0.0,
+      "spam_recall_mean": 0.0,
+      "spam_recall_std": 0.0,
+      "spam_f1_mean": 0.0,
+      "spam_f1_std": 0.0
+    },
+    "MultinomialNB": {
+      "accuracy_mean": 0.9896,
+      "accuracy_std": 0.0033,
+      "spam_precision_mean": 0.9856,
+      "spam_precision_std": 0.0083,
+      "spam_recall_mean": 0.93,
+      "spam_recall_std": 0.024,
+      "spam_f1_mean": 0.9568,
+      "spam_f1_std": 0.0142
+    },
+    "LogisticRegression": {
+      "accuracy_mean": 0.9915,
+      "accuracy_std": 0.0044,
+      "spam_precision_mean": 0.9839,
+      "spam_precision_std": 0.0161,
+      "spam_recall_mean": 0.9475,
+      "spam_recall_std": 0.0257,
+      "spam_f1_mean": 0.9652,
+      "spam_f1_std": 0.0183
+    }
+  },
+  "selected_model": "LogisticRegression",
+  "test_metrics": {
+    "accuracy": 0.9903,
+    "spam_precision": 0.9683,
+    "spam_recall": 0.9531,
+    "spam_f1": 0.9606
+  },
+  "confusion_matrix": {
+    "true_negative": 900,
+    "false_positive": 4,
+    "false_negative": 6,
+    "true_positive": 122
+  },
+  "misclassified_count": 10
+}

@@ -1,0 +1,11 @@
+message,actual_label,predicted_label,spam_probability
+I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;,Ham,Spam,0.731
+Sorry I missed your call let's talk when you have the time. I'm on [NUMBER],Spam,Ham,0.1215
+Glad to see your reply.,Ham,Spam,0.691
+"LookAtMe!: Thanks for your purchase of a video clip from LookAtMe!, you've been charged 35p. Think you can do better? Why not send a video in a MMSto [NUMBER].",Spam,Ham,0.4928
+Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs),Spam,Ham,0.3094
+Your daily text from me – a favour this time,Ham,Spam,0.5788
+"Please protect yourself from e-threats. SIB never asks for sensitive information like Passwords,ATM/SMS PIN thru email. Never share your password with anybody.",Ham,Spam,0.5158
+dating:i have had two of these. Only started after i sent a text to talk sport radio last week. Any connection do you think or coincidence?,Spam,Ham,0.2141
+Guess who am I?This is the first time I created a web page WWW.ASJESUS.COM read all I wrote. I'm waiting for your opinions. I want to be your friend 1/1,Spam,Ham,0.3899
+"Hi this is Amy, we will be sending you a free phone number in a couple of days, which will give you an access to all the adult parties...",Spam,Ham,0.0933

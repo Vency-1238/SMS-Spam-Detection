@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check whether an SMS message is spam or ham using a trained machine learning model.">
+    <title>SMS Spam Detector</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("sms-theme");
+            const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = savedTheme || (systemDark ? "dark" : "light");
+        })();
+    </script>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <div class="background-shape shape-one" aria-hidden="true"></div>
+    <div class="background-shape shape-two" aria-hidden="true"></div>
+
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="SMS Spam Detector home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l7 3v5c0 4.4-2.9 8.4-7 9.5C7.9 19.4 5 15.4 5 11V6l7-3z"></path>
+                        <path d="M9.2 11.8l1.9 1.9 3.7-3.9"></path>
+                    </svg>
+                </span>
+                <span>SMS Spam Detector</span>
+            </a>
+
+            <div class="topbar-actions">
+                <div id="apiStatus" class="status-pill status-checking" role="status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="apiStatusText">Checking API</span>
+                </div>
+
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8z"></path>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="M4.9 4.9l1.4 1.4"></path>
+                        <path d="M17.7 17.7l1.4 1.4"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="M4.9 19.1l1.4-1.4"></path>
+                        <path d="M17.7 6.3l1.4-1.4"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="card">
+            <section class="hero">
+                <span class="eyebrow">AI-powered message analysis</span>
+                <h1>Is this SMS spam?</h1>
+                <p class="subtitle">
+                    Paste an SMS message below. The trained machine learning model will
+                    estimate whether it is spam or a normal message.
+                </p>
+            </section>
+
+            <form id="predictForm" novalidate>
+                <label class="sr-only" for="smsInput">SMS message</label>
+                <div class="input-wrap">
+                    <textarea
+                        id="smsInput"
+                        name="message"
+                        maxlength="1000"
+                        rows="6"
+                        placeholder="Example: Congratulations! You won a free prize. Call now to claim..."
+                        autocomplete="off"
+                        spellcheck="true"
+                        required
+                    ></textarea>
+                    <div class="input-footer">
+                        <span id="charCount" class="char-count">0 / 1000</span>
+                        <button type="button" id="clearBtn" class="text-button">Clear</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="primary-button">
+                    <span id="submitLabel">Check Message</span>
+                    <span id="spinner" class="spinner" hidden aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <p id="formError" class="error-box" role="alert" hidden></p>
+
+            <section id="result" class="result" aria-live="polite" hidden>
+                <div class="result-heading">
+                    <span id="resultBadge" class="result-badge">SPAM</span>
+                    <div>
+                        <h2 id="resultTitle">Result</h2>
+                        <p id="resultSummary" class="result-summary"></p>
+                    </div>
+                </div>
+
+                <p id="resultMessage" class="analyzed-message"></p>
+
+                <div class="probability-list">
+                    <div class="probability-row">
+                        <div class="probability-label">
+                            <span>Spam probability</span>
+                            <strong id="spamValue">0.00%</strong>
+                        </div>
+                        <div class="bar-track" role="progressbar" aria-label="Spam probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="spamTrack">
+                            <div id="spamBar" class="bar-fill spam-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="probability-row">
+                        <div class="probability-label">
+                            <span>Ham probability</span>
+                            <strong id="hamValue">0.00%</strong>
+                        </div>
+                        <div class="bar-track" role="progressbar" aria-label="Ham probability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hamTrack">
+                            <div id="hamBar" class="bar-fill ham-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="examples" aria-label="Example messages">
+                <span class="examples-label">Try an example:</span>
+                <button type="button" class="chip" data-message="Congratulations! You won a free prize. Call 09061701461 now to claim your reward.">Winning prize</button>
+                <button type="button" class="chip" data-message="Hey, are we still meeting at 6 pm today?">Meeting reminder</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Predictions come from a trained TF-IDF machine learning pipeline. No message data is stored.</p>
+        </footer>
+    </div>
+</body>
+</html>

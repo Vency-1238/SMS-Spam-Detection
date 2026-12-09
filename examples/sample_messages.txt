@@ -1,0 +1,14 @@
+# SMS Spam Detector - sample messages
+# Lines starting with # are comments.
+# Use one quoted message per command, for example:
+#   python code/predict.py "Congratulations! You won a free prize"
+
+# --- Spam examples -------------------------------------------------
+Congratulations! You won a free prize. Call 09061701461 now to claim your reward.
+URGENT! Your mobile number has been awarded a cash bonus. Call 08718726270 to claim.
+Free entry in a weekly competition to win FA Cup final tickets. Text WIN to 87121 now.
+
+# --- Ham examples --------------------------------------------------
+Hey, are we still meeting at 6 pm today?
+Can you pick up some milk on your way home? Thanks!
+Thanks for your help earlier, I really appreciate it.
